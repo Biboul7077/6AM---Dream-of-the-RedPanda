@@ -2,3 +2,50 @@
 language,Language,Langue,Idioma,Sprache
 chronon_focus_title,Chronon Focus,Concentration Chronique,Chronon Focus,Chronon Focus
 chronon_focus_desc,An ancient spell that allows the user to stop the flow of time for a short moment,Un sortilège ancien qui permet à celui qui l'utilise d'arrêter le cours du temps pendant un bref instant,Un antiguo hechizo que permite al usuario detener el paso del tiempo durante un breve instante,"Ein uralter Zauber, der es dem Anwender ermöglicht, den Lauf der Zeit für einen kurzen Moment anzuhalten"
+menu_start,START,JOUER,JUGAR,SPIELEN
+menu_options,OPTIONS,OPTIONS,OPCIONES,OPTIONEN
+menu_quit,QUIT,QUITTER,SALIR,BEENDEN
+game_over_good,You made it back to your body !,Tu as retrouvé ton corps !,¡Has vuelto a tu cuerpo!,Du hast zurück in deinen Körper gefunden!
+game_over_bad,Unfortunately, you didn't make it...,Malheureusement, tu n'y es pas arrivé...,Por desgracia, no lo lograste...,Leider hast du es nicht geschafft...
+options_title,OPTIONS MENU,MENU DES OPTIONS,MENÚ DE OPCIONES,OPTIONSMENÜ
+options_exit,Exit,Retour,Volver,Zurück
+settings_fullscreen,Fullscreen,Plein écran,Pantalla completa,Vollbild
+settings_volume,Volume,Volume,Volumen,Lautstärke
+settings_volume_music,Volume Music,Volume musique,Volumen de la música,Musiklautstärke
+settings_volume_sfx,Volume SFX,Volume effets sonores,Volumen de efectos,Effektlautstärke
+settings_reset_controls,Reset to defaults,Rétablir par défaut,Restablecer valores,Auf Standard zurücksetzen
+control_left,Going Left,Aller à gauche,Ir a la izquierda,Nach links
+control_up,Going Up,Aller en haut,Ir hacia arriba,Nach oben
+control_right,Going Right,Aller à droite,Ir a la derecha,Nach rechts
+control_down,Going Down,Aller en bas,Ir hacia abajo,Nach unten
+control_attack,Attack,Attaquer,Atacar,Angreifen
+control_dodge,Dodge,Esquiver,Esquivar,Ausweichen
+control_spell_1,Spell 1,Sort 1,Hechizo 1,Zauber 1
+control_spell_2,Spell 2,Sort 2,Hechizo 2,Zauber 2
+control_spell_3,Spell 3,Sort 3,Hechizo 3,Zauber 3
+control_interact,Interact,Interagir,Interactuar,Interagieren
+control_awaiting,Awaiting Input!,En attente d'une touche !,¡Esperando entrada!,Warte auf Eingabe!
+control_unassigned,Unassigned!,Non assigné !,¡Sin asignar!,Nicht belegt!
+mouse_left,Left Click,Clic gauche,Clic izquierdo,Linksklick
+mouse_right,Right Click,Clic droit,Clic derecho,Rechtsklick
+mouse_middle,Middle Click,Clic molette,Clic central,Mausrad-Klick
+mouse_other,Mouse %d,Souris %d,Ratón %d,Maus %d
+controller_button_other,Button %d,Bouton %d,Botón %d,Taste %d
+shop_quit_hint,Press ESC to QUIT,Appuie sur ÉCHAP pour QUITTER,Pulsa ESC para SALIR,Drücke ESC zum BEENDEN
+shop_price,Costs %d KeoCoins,Coûte %d KeoCoins,Cuesta %d KeoCoins,Kostet %d KeoCoins
+shop_free,Free !,Gratuit !,¡Gratis!,Kostenlos!
+hud_keocoins,%d KeoCoins,%d KeoCoins,%d KeoCoins,%d KeoCoins
+upgrade_speed_title,Way of the Beast,Voie de la Bête,Camino de la Bestia,Weg des Tieres
+upgrade_speed_desc,+20% Movement Speed,+20 % de vitesse de déplacement,+20 % de velocidad de movimiento,+20 % Bewegungsgeschwindigkeit
+upgrade_damage_title,Smithing,Forge,Herrería,Schmiedekunst
+upgrade_damage_desc,+1 damage point,+1 point de dégâts,+1 punto de daño,+1 Schadenspunkt
+upgrade_recovery_title,Chronon Heal,Soin Chronique,Curación Chronon,Chronon-Heilung
+upgrade_recovery_desc,-15% recovery time,-15 % de temps de récupération,-15 % de tiempo de recuperación,-15 % Erholungszeit
+upgrade_timestop_title,Longer Chronon Focus,Concentration Chronique prolongée,Chronon Focus prolongado,Längerer Chronon Focus
+upgrade_timestop_desc,+25% duration of time stop,+25 % de durée de l'arrêt du temps,+25 % de duración de la parada del tiempo,+25 % Dauer des Zeitstopps
+upgrade_timebomb_title,Chronon Pressure,Pression Chronique,Presión Chronon,Chronon-Druck
+upgrade_timebomb_desc,+1 Time Bomb damage,+1 dégât de la Bombe Temporelle,+1 de daño de la Bomba Temporal,+1 Schaden der Zeitbombe
+unlock_timebomb_title,Pressure,Pression,Presión,Druck
+unlock_timebomb_desc,"A new but unstable spell. It allows you to use a small amount of chronon and, by applying a huge pressure, make it explode","Un sortilège nouveau mais instable. Il permet d'utiliser un peu de chronon et, en y appliquant une pression énorme, de le faire exploser","Un hechizo nuevo pero inestable. Permite usar un poco de chronon y, aplicándole una enorme presión, hacerlo estallar","Ein neuer, aber instabiler Zauber. Er erlaubt es, eine kleine Menge Chronon zu nutzen und es durch enormen Druck zur Explosion zu bringen"
+unlock_speedpump_title,Speed Pump,Pompe de Vitesse,Bomba de Velocidad,Tempo-Pumpe
+unlock_speedpump_desc,A spell that allows the user to pump some chronon in aim to increase temporarily their speed,Un sortilège qui permet à celui qui l'utilise d'injecter du chronon pour augmenter temporairement sa vitesse,Un hechizo que permite al usuario inyectar chronon para aumentar temporalmente su velocidad,"Ein Zauber, mit dem der Anwender Chronon einpumpt, um vorübergehend schneller zu werden"

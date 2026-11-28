@@ -40,7 +40,7 @@ func _ready() -> void:
 func on_inventory_changed(collectable_name):
 	if collectable_name == \"KeoCoin\":
 		money = InventoryManager.inventory[collectable_name]
-	text = str(money)+\" KeoCoins\"
+	text = tr(\"hud_keocoins\") % money
 "
 
 [node name="GameScreen" type="CanvasLayer" unique_id=1400287572]

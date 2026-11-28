@@ -7,8 +7,8 @@
 [resource]
 script = ExtResource("1_63mxb")
 skill = ExtResource("2_lfl6y")
-item_name = "Pressure"
-description = "A new but unstable spell. It allows you to use a small amount of chronon and, by applying a huge pressure, make it explode"
+item_name = "unlock_timebomb_title"
+description = "unlock_timebomb_desc"
 icon = ExtResource("1_hynsr")
 rarity = 1
 price = 5

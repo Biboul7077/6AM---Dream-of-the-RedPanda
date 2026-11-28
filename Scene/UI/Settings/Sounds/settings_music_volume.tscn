@@ -22,7 +22,7 @@ size_flags_horizontal = 0
 custom_minimum_size = Vector2(112, 0)
 layout_mode = 2
 size_flags_vertical = 0
-text = "Volume Music"
+text = "settings_volume_music"
 
 [node name="HSlider" type="HSlider" parent="HBoxContainer" unique_id=1823848252]
 custom_minimum_size = Vector2(100, 0)

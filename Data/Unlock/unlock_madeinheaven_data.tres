@@ -7,8 +7,8 @@
 [resource]
 script = ExtResource("1_ek87r")
 skill = ExtResource("3_d66fk")
-item_name = "Speed Pump"
-description = "A spell that allows the user to pump some chronon in aim to increase temporarily their speed"
+item_name = "unlock_speedpump_title"
+description = "unlock_speedpump_desc"
 icon = ExtResource("1_08tl7")
 price = 5
 metadata/_custom_type_script = "uid://c88uh1ye1hqdf"

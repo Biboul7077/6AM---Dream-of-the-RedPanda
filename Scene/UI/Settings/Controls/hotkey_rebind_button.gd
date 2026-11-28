@@ -23,11 +23,9 @@ const CONTROLLER_LABELS: Dictionary = {
 }
 
 const MOUSE_LABELS: Dictionary = {
-	MOUSE_BUTTON_LEFT: "Left Click",
-	MOUSE_BUTTON_RIGHT: "Right Click",
-	MOUSE_BUTTON_MIDDLE: "Middle Click",
-	MOUSE_BUTTON_XBUTTON1: "Mouse 4",
-	MOUSE_BUTTON_XBUTTON2: "Mouse 5"
+	MOUSE_BUTTON_LEFT: "mouse_left",
+	MOUSE_BUTTON_RIGHT: "mouse_right",
+	MOUSE_BUTTON_MIDDLE: "mouse_middle"
 }
 
 
@@ -56,9 +54,14 @@ func _input(event: InputEvent) -> void:
 	_stop_listening()
 
 
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_TRANSLATION_CHANGED and !button_pressed:
+		refresh_text()
+
+
 func _toggled(toggled_on: bool) -> void:
 	if toggled_on:
-		text = "Awaiting Input!"
+		text = tr("control_awaiting")
 	else:
 		refresh_text()
 
@@ -69,14 +72,20 @@ func refresh_text() -> void:
 
 	var events := InputMap.action_get_events(action)
 	if action_event_index >= events.size():
-		text = "Unassigned!"
+		text = tr("control_unassigned")
 		return
 
 	var input := events[action_event_index]
 	if input is InputEventJoypadButton:
-		text = CONTROLLER_LABELS.get(input.button_index, "Button " + str(input.button_index))
+		if CONTROLLER_LABELS.has(input.button_index):
+			text = CONTROLLER_LABELS[input.button_index]
+		else:
+			text = tr("controller_button_other") % input.button_index
 	elif input is InputEventMouseButton:
-		text = MOUSE_LABELS.get(input.button_index, "Mouse " + str(input.button_index))
+		if MOUSE_LABELS.has(input.button_index):
+			text = tr(MOUSE_LABELS[input.button_index])
+		else:
+			text = tr("mouse_other") % input.button_index
 	elif input is InputEventKey:
 		var keycode: Key = input.keycode
 		if input.physical_keycode != 0:

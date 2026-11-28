@@ -1,0 +1,457 @@
+diff --git a/Assets/Internationalisation/Internationalisation DotRP.csv b/Assets/Internationalisation/Internationalisation DotRP.csv
+index 2d3aa16..2f3c826 100644
+--- a/Assets/Internationalisation/Internationalisation DotRP.csv	
++++ b/Assets/Internationalisation/Internationalisation DotRP.csv	
+@@ -2,3 +2,51 @@
+ language,Language,Langue,Idioma,Sprache
+ chronon_focus_title,Chronon Focus,Concentration Chronique,Chronon Focus,Chronon Focus
+ chronon_focus_desc,An ancient spell that allows the user to stop the flow of time for a short moment,Un sortilège ancien qui permet à celui qui l'utilise d'arrêter le cours du temps pendant un bref instant,Un antiguo hechizo que permite al usuario detener el paso del tiempo durante un breve instante,"Ein uralter Zauber, der es dem Anwender ermöglicht, den Lauf der Zeit für einen kurzen Moment anzuhalten"
++menu_title,DREAM OF A RED PANDA,LE RÊVE D'UN PANDA ROUX,EL SUEÑO DE UN PANDA ROJO,DER TRAUM EINES ROTEN PANDAS
++menu_start,START,JOUER,JUGAR,SPIELEN
++menu_options,OPTIONS,OPTIONS,OPCIONES,OPTIONEN
++menu_quit,QUIT,QUITTER,SALIR,BEENDEN
++game_over_good,You made it back to your body !,Tu as retrouvé ton corps !,¡Has vuelto a tu cuerpo!,Du hast zurück in deinen Körper gefunden!
++game_over_bad,"Unfortunately, you didn't make it...","Malheureusement, tu n'y es pas arrivé...","Por desgracia, no lo lograste...",Leider hast du es nicht geschafft...
++options_title,OPTIONS MENU,MENU DES OPTIONS,MENÚ DE OPCIONES,OPTIONSMENÜ
++options_exit,Exit,Retour,Volver,Zurück
++settings_fullscreen,Fullscreen,Plein écran,Pantalla completa,Vollbild
++settings_volume,Volume,Volume,Volumen,Lautstärke
++settings_volume_music,Volume Music,Volume musique,Volumen de la música,Musiklautstärke
++settings_volume_sfx,Volume SFX,Volume effets sonores,Volumen de efectos,Effektlautstärke
++settings_reset_controls,Reset to defaults,Rétablir par défaut,Restablecer valores,Auf Standard zurücksetzen
++control_left,Going Left,Aller à gauche,Ir a la izquierda,Nach links
++control_up,Going Up,Aller en haut,Ir hacia arriba,Nach oben
++control_right,Going Right,Aller à droite,Ir a la derecha,Nach rechts
++control_down,Going Down,Aller en bas,Ir hacia abajo,Nach unten
++control_attack,Attack,Attaquer,Atacar,Angreifen
++control_dodge,Dodge,Esquiver,Esquivar,Ausweichen
++control_spell_1,Spell 1,Sort 1,Hechizo 1,Zauber 1
++control_spell_2,Spell 2,Sort 2,Hechizo 2,Zauber 2
++control_spell_3,Spell 3,Sort 3,Hechizo 3,Zauber 3
++control_interact,Interact,Interagir,Interactuar,Interagieren
++control_awaiting,Awaiting Input!,En attente d'une touche !,¡Esperando entrada!,Warte auf Eingabe!
++control_unassigned,Unassigned!,Non assigné !,¡Sin asignar!,Nicht belegt!
++mouse_left,Left Click,Clic gauche,Clic izquierdo,Linksklick
++mouse_right,Right Click,Clic droit,Clic derecho,Rechtsklick
++mouse_middle,Middle Click,Clic molette,Clic central,Mausrad-Klick
++mouse_other,Mouse %d,Souris %d,Ratón %d,Maus %d
++controller_button_other,Button %d,Bouton %d,Botón %d,Taste %d
++shop_quit_hint,Press ESC to QUIT,Appuie sur ÉCHAP pour QUITTER,Pulsa ESC para SALIR,Drücke ESC zum BEENDEN
++shop_price,Costs %d KeoCoins,Coûte %d KeoCoins,Cuesta %d KeoCoins,Kostet %d KeoCoins
++shop_free,Free !,Gratuit !,¡Gratis!,Kostenlos!
++hud_keocoins,%d KeoCoins,%d KeoCoins,%d KeoCoins,%d KeoCoins
++upgrade_speed_title,Way of the Beast,Voie de la Bête,Camino de la Bestia,Weg des Tieres
++upgrade_speed_desc,+20% Movement Speed,+20 % de vitesse de déplacement,+20 % de velocidad de movimiento,+20 % Bewegungsgeschwindigkeit
++upgrade_damage_title,Smithing,Forge,Herrería,Schmiedekunst
++upgrade_damage_desc,+1 damage point,+1 point de dégâts,+1 punto de daño,+1 Schadenspunkt
++upgrade_recovery_title,Chronon Heal,Soin Chronique,Curación Chronon,Chronon-Heilung
++upgrade_recovery_desc,-15% recovery time,-15 % de temps de récupération,-15 % de tiempo de recuperación,-15 % Erholungszeit
++upgrade_timestop_title,Longer Chronon Focus,Concentration Chronique prolongée,Chronon Focus prolongado,Längerer Chronon Focus
++upgrade_timestop_desc,+25% duration of time stop,+25 % de durée de l'arrêt du temps,+25 % de duración de la parada del tiempo,+25 % Dauer des Zeitstopps
++upgrade_timebomb_title,Chronon Pressure,Pression Chronique,Presión Chronon,Chronon-Druck
++upgrade_timebomb_desc,+1 Time Bomb damage,+1 dégât de la Bombe Temporelle,+1 de daño de la Bomba Temporal,+1 Schaden der Zeitbombe
++unlock_timebomb_title,Pressure,Pression,Presión,Druck
++unlock_timebomb_desc,"A new but unstable spell. It allows you to use a small amount of chronon and, by applying a huge pressure, make it explode","Un sortilège nouveau mais instable. Il permet d'utiliser un peu de chronon et, en y appliquant une pression énorme, de le faire exploser","Un hechizo nuevo pero inestable. Permite usar un poco de chronon y, aplicándole una enorme presión, hacerlo estallar","Ein neuer, aber instabiler Zauber. Er erlaubt es, eine kleine Menge Chronon zu nutzen und es durch enormen Druck zur Explosion zu bringen"
++unlock_speedpump_title,Speed Pump,Pompe de Vitesse,Bomba de Velocidad,Tempo-Pumpe
++unlock_speedpump_desc,A spell that allows the user to pump some chronon in aim to increase temporarily their speed,Un sortilège qui permet à celui qui l'utilise d'injecter du chronon pour augmenter temporairement sa vitesse,Un hechizo que permite al usuario inyectar chronon para aumentar temporalmente su velocidad,"Ein Zauber, mit dem der Anwender Chronon einpumpt, um vorübergehend schneller zu werden"
+diff --git a/Data/Unlock/unlock_killerqueen_data.tres b/Data/Unlock/unlock_killerqueen_data.tres
+index a43b410..8989a66 100644
+--- a/Data/Unlock/unlock_killerqueen_data.tres
++++ b/Data/Unlock/unlock_killerqueen_data.tres
+@@ -7,8 +7,8 @@
+ [resource]
+ script = ExtResource("1_63mxb")
+ skill = ExtResource("2_lfl6y")
+-item_name = "Pressure"
+-description = "A new but unstable spell. It allows you to use a small amount of chronon and, by applying a huge pressure, make it explode"
++item_name = "unlock_timebomb_title"
++description = "unlock_timebomb_desc"
+ icon = ExtResource("1_hynsr")
+ rarity = 1
+ price = 5
+diff --git a/Data/Unlock/unlock_madeinheaven_data.tres b/Data/Unlock/unlock_madeinheaven_data.tres
+index 0287e35..15aaba4 100644
+--- a/Data/Unlock/unlock_madeinheaven_data.tres
++++ b/Data/Unlock/unlock_madeinheaven_data.tres
+@@ -7,8 +7,8 @@
+ [resource]
+ script = ExtResource("1_ek87r")
+ skill = ExtResource("3_d66fk")
+-item_name = "Speed Pump"
+-description = "A spell that allows the user to pump some chronon in aim to increase temporarily their speed"
++item_name = "unlock_speedpump_title"
++description = "unlock_speedpump_desc"
+ icon = ExtResource("1_08tl7")
+ price = 5
+ metadata/_custom_type_script = "uid://c88uh1ye1hqdf"
+diff --git a/Data/Upgrades/damage_upgrade_resource.tres b/Data/Upgrades/damage_upgrade_resource.tres
+index 34705bd..509a263 100644
+--- a/Data/Upgrades/damage_upgrade_resource.tres
++++ b/Data/Upgrades/damage_upgrade_resource.tres
+@@ -7,8 +7,8 @@
+ script = ExtResource("2_ivv5w")
+ variable_name = "damage"
+ value = 1.0
+-item_name = "Smithing"
+-description = "+1 damage point"
++item_name = "upgrade_damage_title"
++description = "upgrade_damage_desc"
+ icon = ExtResource("1_ivv5w")
+ rarity = 1
+ price = 15
+diff --git a/Data/Upgrades/killer_queen_damage_upgrade_resource.tres b/Data/Upgrades/killer_queen_damage_upgrade_resource.tres
+index f9b73c6..21ee881 100644
+--- a/Data/Upgrades/killer_queen_damage_upgrade_resource.tres
++++ b/Data/Upgrades/killer_queen_damage_upgrade_resource.tres
+@@ -7,8 +7,8 @@
+ script = ExtResource("2_e83mn")
+ variable_name = "killer_queen_damage"
+ value = 1.0
+-item_name = "Chronon Pressure"
+-description = "+1 Time Bomb damage"
++item_name = "upgrade_timebomb_title"
++description = "upgrade_timebomb_desc"
+ icon = ExtResource("1_e83mn")
+ rarity = 2
+ price = 25
+diff --git a/Data/Upgrades/recovering_upgrade_resource.tres b/Data/Upgrades/recovering_upgrade_resource.tres
+index 18ecacb..91ee896 100644
+--- a/Data/Upgrades/recovering_upgrade_resource.tres
++++ b/Data/Upgrades/recovering_upgrade_resource.tres
+@@ -8,8 +8,8 @@ script = ExtResource("2_fsjq0")
+ variable_name = "recovery_time"
+ value = 0.85
+ operation = 2
+-item_name = "Chronon Heal"
+-description = "-15% recovery time"
++item_name = "upgrade_recovery_title"
++description = "upgrade_recovery_desc"
+ icon = ExtResource("1_fsjq0")
+ price = 10
+ metadata/_custom_type_script = "uid://bhi2saewn0tcv"
+diff --git a/Data/Upgrades/speed_upgrade_resource.tres b/Data/Upgrades/speed_upgrade_resource.tres
+index e807a92..8a45d57 100644
+--- a/Data/Upgrades/speed_upgrade_resource.tres
++++ b/Data/Upgrades/speed_upgrade_resource.tres
+@@ -8,8 +8,8 @@ script = ExtResource("2_qs6t2")
+ variable_name = "speed"
+ value = 1.2
+ operation = 2
+-item_name = "Way of the Beast"
+-description = "+20% Movement Speed"
++item_name = "upgrade_speed_title"
++description = "upgrade_speed_desc"
+ icon = ExtResource("1_qs6t2")
+ price = 10
+ metadata/_custom_type_script = "uid://bhi2saewn0tcv"
+diff --git a/Data/Upgrades/time_stop_duration_upgrade.tres b/Data/Upgrades/time_stop_duration_upgrade.tres
+index b0e3fc0..a789fd2 100644
+--- a/Data/Upgrades/time_stop_duration_upgrade.tres
++++ b/Data/Upgrades/time_stop_duration_upgrade.tres
+@@ -8,8 +8,8 @@ script = ExtResource("2_aq1cl")
+ variable_name = "time_stop_duration"
+ value = 1.25
+ operation = 2
+-item_name = "Longer Chronon Focus"
+-description = "+25% duration of time stop"
++item_name = "upgrade_timestop_title"
++description = "upgrade_timestop_desc"
+ icon = ExtResource("1_aq1cl")
+ rarity = 3
+ price = 40
+diff --git a/Scene/UI/Game HUD/game_screen.tscn b/Scene/UI/Game HUD/game_screen.tscn
+index 6fcc2a8..aa8a355 100644
+--- a/Scene/UI/Game HUD/game_screen.tscn	
++++ b/Scene/UI/Game HUD/game_screen.tscn	
+@@ -40,7 +40,7 @@ func _ready() -> void:
+ func on_inventory_changed(collectable_name):
+ 	if collectable_name == \"KeoCoin\":
+ 		money = InventoryManager.inventory[collectable_name]
+-	text = str(money)+\" KeoCoins\"
++	text = tr(\"hud_keocoins\") % money
+ "
+ 
+ [node name="GameScreen" type="CanvasLayer" unique_id=1400287572]
+diff --git a/Scene/UI/Main Menu/game_menu_screen.gd b/Scene/UI/Main Menu/game_menu_screen.gd
+index 5d9ac44..9256aa5 100644
+--- a/Scene/UI/Main Menu/game_menu_screen.gd	
++++ b/Scene/UI/Main Menu/game_menu_screen.gd	
+@@ -13,11 +13,11 @@ extends CanvasLayer
+ func _ready() -> void:
+ 	TimeManager.pause(&"main_menu")
+ 	if game_over_screen_background_good_ending.visible:
+-		label.text = "You made it back to your body !"
++		label.text = "game_over_good"
+ 	elif game_over_screen_background_bad_ending.visible:
+-		label.text = "Unfortunately, you didn't make it..."
++		label.text = "game_over_bad"
+ 	else:
+-		label.text = "DREAM OF A RED PANDA"
++		label.text = "menu_title"
+ 	audio_stream_player.play()
+ 
+ func _on_start_game_button_pressed() -> void:
+diff --git a/Scene/UI/Main Menu/game_menu_screen.tscn b/Scene/UI/Main Menu/game_menu_screen.tscn
+index d01cf36..653ea29 100644
+--- a/Scene/UI/Main Menu/game_menu_screen.tscn	
++++ b/Scene/UI/Main Menu/game_menu_screen.tscn	
+@@ -55,7 +55,7 @@ theme_type_variation = &"MainTitleLabel"
+ theme_override_colors/font_color = Color(0.7254902, 0.27058825, 0.11372549, 1)
+ theme_override_colors/font_outline_color = Color(0.38039216, 0.15294118, 0.12941177, 1)
+ theme_override_constants/outline_size = 9
+-text = "DREAM OF A RED PANDA"
++text = "menu_title"
+ 
+ [node name="VBoxContainer" type="VBoxContainer" parent="MainMenuMarginContainer" unique_id=703815750]
+ layout_mode = 2
+@@ -67,21 +67,20 @@ custom_minimum_size = Vector2(176, 58)
+ layout_mode = 2
+ theme_type_variation = &"GameMenuButton"
+ theme_override_font_sizes/font_size = 18
+-text = "START"
++text = "menu_start"
+ 
+ [node name="OptionsGameButton" type="Button" parent="MainMenuMarginContainer/VBoxContainer" unique_id=367417054]
+ custom_minimum_size = Vector2(176, 58)
+ layout_mode = 2
+ theme_type_variation = &"GameMenuButton"
+ theme_override_font_sizes/font_size = 18
+-text = "OPTIONS"
++text = "menu_options"
+ 
+ [node name="QuitGameButton" type="Button" parent="MainMenuMarginContainer/VBoxContainer" unique_id=704046412]
+ custom_minimum_size = Vector2(176, 58)
+ layout_mode = 2
+ theme_type_variation = &"GameMenuButton"
+-text = "QUIT
+-"
++text = "menu_quit"
+ 
+ [node name="GameMenuSettings" parent="." unique_id=1660122695 instance=ExtResource("5_qnx1u")]
+ visible = false
+diff --git a/Scene/UI/Settings/Controls/hotkey_rebind_button.gd b/Scene/UI/Settings/Controls/hotkey_rebind_button.gd
+index d86d75d..268078e 100644
+--- a/Scene/UI/Settings/Controls/hotkey_rebind_button.gd
++++ b/Scene/UI/Settings/Controls/hotkey_rebind_button.gd
+@@ -23,11 +23,9 @@ const CONTROLLER_LABELS: Dictionary = {
+ }
+ 
+ const MOUSE_LABELS: Dictionary = {
+-	MOUSE_BUTTON_LEFT: "Left Click",
+-	MOUSE_BUTTON_RIGHT: "Right Click",
+-	MOUSE_BUTTON_MIDDLE: "Middle Click",
+-	MOUSE_BUTTON_XBUTTON1: "Mouse 4",
+-	MOUSE_BUTTON_XBUTTON2: "Mouse 5"
++	MOUSE_BUTTON_LEFT: "mouse_left",
++	MOUSE_BUTTON_RIGHT: "mouse_right",
++	MOUSE_BUTTON_MIDDLE: "mouse_middle"
+ }
+ 
+ 
+@@ -56,9 +54,14 @@ func _input(event: InputEvent) -> void:
+ 	_stop_listening()
+ 
+ 
++func _notification(what: int) -> void:
++	if what == NOTIFICATION_TRANSLATION_CHANGED and !button_pressed:
++		refresh_text()
++
++
+ func _toggled(toggled_on: bool) -> void:
+ 	if toggled_on:
+-		text = "Awaiting Input!"
++		text = tr("control_awaiting")
+ 	else:
+ 		refresh_text()
+ 
+@@ -69,14 +72,20 @@ func refresh_text() -> void:
+ 
+ 	var events := InputMap.action_get_events(action)
+ 	if action_event_index >= events.size():
+-		text = "Unassigned!"
++		text = tr("control_unassigned")
+ 		return
+ 
+ 	var input := events[action_event_index]
+ 	if input is InputEventJoypadButton:
+-		text = CONTROLLER_LABELS.get(input.button_index, "Button " + str(input.button_index))
++		if CONTROLLER_LABELS.has(input.button_index):
++			text = CONTROLLER_LABELS[input.button_index]
++		else:
++			text = tr("controller_button_other") % input.button_index
+ 	elif input is InputEventMouseButton:
+-		text = MOUSE_LABELS.get(input.button_index, "Mouse " + str(input.button_index))
++		if MOUSE_LABELS.has(input.button_index):
++			text = tr(MOUSE_LABELS[input.button_index])
++		else:
++			text = tr("mouse_other") % input.button_index
+ 	elif input is InputEventKey:
+ 		var keycode: Key = input.keycode
+ 		if input.physical_keycode != 0:
+diff --git a/Scene/UI/Settings/Graphics/settings_fullscreen.tscn b/Scene/UI/Settings/Graphics/settings_fullscreen.tscn
+index 50c33d8..32a6288 100644
+--- a/Scene/UI/Settings/Graphics/settings_fullscreen.tscn
++++ b/Scene/UI/Settings/Graphics/settings_fullscreen.tscn
+@@ -19,7 +19,7 @@ theme_override_constants/separation = 64
+ [node name="Label" type="Label" parent="FullScreenHBoxContainer" unique_id=986981313]
+ custom_minimum_size = Vector2(112, 0)
+ layout_mode = 2
+-text = "Fullscreen"
++text = "settings_fullscreen"
+ 
+ [node name="CheckButton" type="CheckButton" parent="FullScreenHBoxContainer" unique_id=464984621]
+ layout_mode = 2
+diff --git a/Scene/UI/Settings/Sounds/settings_master_volume.tscn b/Scene/UI/Settings/Sounds/settings_master_volume.tscn
+index 4c29710..6ca58cf 100644
+--- a/Scene/UI/Settings/Sounds/settings_master_volume.tscn
++++ b/Scene/UI/Settings/Sounds/settings_master_volume.tscn
+@@ -20,7 +20,7 @@ size_flags_horizontal = 0
+ custom_minimum_size = Vector2(112, 0)
+ layout_mode = 2
+ size_flags_vertical = 0
+-text = "Volume"
++text = "settings_volume"
+ 
+ [node name="HSlider" type="HSlider" parent="HBoxContainer" unique_id=1283548287]
+ custom_minimum_size = Vector2(100, 0)
+diff --git a/Scene/UI/Settings/Sounds/settings_music_volume.tscn b/Scene/UI/Settings/Sounds/settings_music_volume.tscn
+index 1b7eedc..34e1423 100644
+--- a/Scene/UI/Settings/Sounds/settings_music_volume.tscn
++++ b/Scene/UI/Settings/Sounds/settings_music_volume.tscn
+@@ -22,7 +22,7 @@ size_flags_horizontal = 0
+ custom_minimum_size = Vector2(112, 0)
+ layout_mode = 2
+ size_flags_vertical = 0
+-text = "Volume Music"
++text = "settings_volume_music"
+ 
+ [node name="HSlider" type="HSlider" parent="HBoxContainer" unique_id=1823848252]
+ custom_minimum_size = Vector2(100, 0)
+diff --git a/Scene/UI/Settings/Sounds/settings_sfx_volume.tscn b/Scene/UI/Settings/Sounds/settings_sfx_volume.tscn
+index e385121..eefc1d9 100644
+--- a/Scene/UI/Settings/Sounds/settings_sfx_volume.tscn
++++ b/Scene/UI/Settings/Sounds/settings_sfx_volume.tscn
+@@ -21,7 +21,7 @@ size_flags_horizontal = 0
+ [node name="Label" type="Label" parent="HBoxContainer" unique_id=503786843]
+ custom_minimum_size = Vector2(112, 0)
+ layout_mode = 2
+-text = "Volume SFX"
++text = "settings_volume_sfx"
+ 
+ [node name="HSlider" type="HSlider" parent="HBoxContainer" unique_id=251079220]
+ custom_minimum_size = Vector2(100, 0)
+diff --git a/Scene/UI/Settings/game_menu_settings.tscn b/Scene/UI/Settings/game_menu_settings.tscn
+index a1fb7f6..243d392 100644
+--- a/Scene/UI/Settings/game_menu_settings.tscn
++++ b/Scene/UI/Settings/game_menu_settings.tscn
+@@ -30,7 +30,7 @@ layout_mode = 2
+ [node name="Label" type="Label" parent="MarginContainer/VBoxContainer" unique_id=367485786]
+ layout_mode = 2
+ size_flags_horizontal = 4
+-text = "OPTIONS MENU"
++text = "options_title"
+ 
+ [node name="SettingsTabContainer" parent="MarginContainer/VBoxContainer" unique_id=1086238985 instance=ExtResource("2_lhq4i")]
+ layout_mode = 2
+@@ -39,4 +39,4 @@ size_flags_vertical = 3
+ [node name="ExitButton" type="Button" parent="MarginContainer/VBoxContainer" unique_id=136799611]
+ layout_mode = 2
+ size_flags_vertical = 8
+-text = "Exit"
++text = "options_exit"
+diff --git a/Scene/UI/Settings/settings_tab_container.tscn b/Scene/UI/Settings/settings_tab_container.tscn
+index c5dbd2e..e84d54e 100644
+--- a/Scene/UI/Settings/settings_tab_container.tscn
++++ b/Scene/UI/Settings/settings_tab_container.tscn
+@@ -83,59 +83,59 @@ theme_override_constants/separation = 32
+ 
+ [node name="SettingsHotkeyRebindLeft" parent="TabContainer/Controls/MarginContainer/VBoxContainer" unique_id=301932728 instance=ExtResource("4_ke20s")]
+ layout_mode = 2
+-action_name = "Going Left"
++action_name = "control_left"
+ action_id = "KeyLeft"
+ 
+ [node name="SettingsHotkeyRebindUp" parent="TabContainer/Controls/MarginContainer/VBoxContainer" unique_id=277598702 instance=ExtResource("4_ke20s")]
+ layout_mode = 2
+-action_name = "Going Up"
++action_name = "control_up"
+ action_id = "KeyUp"
+ 
+ [node name="SettingsHotkeyRebindRight" parent="TabContainer/Controls/MarginContainer/VBoxContainer" unique_id=1049372983 instance=ExtResource("4_ke20s")]
+ layout_mode = 2
+-action_name = "Going Right"
++action_name = "control_right"
+ action_id = "KeyRight"
+ 
+ [node name="SettingsHotkeyRebindDown" parent="TabContainer/Controls/MarginContainer/VBoxContainer" unique_id=452123184 instance=ExtResource("4_ke20s")]
+ layout_mode = 2
+-action_name = "Going Down"
++action_name = "control_down"
+ action_id = "KeyDown"
+ 
+ [node name="SettingsHotkeyRebindAttack" parent="TabContainer/Controls/MarginContainer/VBoxContainer" unique_id=654440742 instance=ExtResource("4_ke20s")]
+ layout_mode = 2
+-action_name = "Attack"
++action_name = "control_attack"
+ action_id = "keyAttack"
+ 
+ [node name="SettingsHotkeyRebindDodge" parent="TabContainer/Controls/MarginContainer/VBoxContainer" unique_id=910000001 instance=ExtResource("4_ke20s")]
+ layout_mode = 2
+-action_name = "Dodge"
++action_name = "control_dodge"
+ action_id = "KeyDodge"
+ 
+ [node name="SettingsHotkeyRebindSpell1" parent="TabContainer/Controls/MarginContainer/VBoxContainer" unique_id=910000002 instance=ExtResource("4_ke20s")]
+ layout_mode = 2
+-action_name = "Spell 1"
++action_name = "control_spell_1"
+ action_id = "keySpell1"
+ 
+ [node name="SettingsHotkeyRebindSpell2" parent="TabContainer/Controls/MarginContainer/VBoxContainer" unique_id=910000003 instance=ExtResource("4_ke20s")]
+ layout_mode = 2
+-action_name = "Spell 2"
++action_name = "control_spell_2"
+ action_id = "keySpell2"
+ 
+ [node name="SettingsHotkeyRebindSpell3" parent="TabContainer/Controls/MarginContainer/VBoxContainer" unique_id=910000004 instance=ExtResource("4_ke20s")]
+ layout_mode = 2
+-action_name = "Spell 3"
++action_name = "control_spell_3"
+ action_id = "keySpell3"
+ 
+ [node name="SettingsHotkeyRebindInteract" parent="TabContainer/Controls/MarginContainer/VBoxContainer" unique_id=910000005 instance=ExtResource("4_ke20s")]
+ layout_mode = 2
+-action_name = "Interact"
++action_name = "control_interact"
+ action_id = "keyInteract"
+ 
+ [node name="ResetControlsButton" type="Button" parent="TabContainer/Controls/MarginContainer/VBoxContainer" unique_id=910000006]
+ layout_mode = 2
+ size_flags_horizontal = 0
+ focus_mode = 0
+-text = "Reset to defaults"
++text = "settings_reset_controls"
+ script = ExtResource("9_reset")
+ 
+ [node name="Graphics" type="TabBar" parent="TabContainer" unique_id=1582451826]
+diff --git a/Scene/UI/Shop Menu/shop_screen.tscn b/Scene/UI/Shop Menu/shop_screen.tscn
+index d65b1f9..44f795a 100644
+--- a/Scene/UI/Shop Menu/shop_screen.tscn	
++++ b/Scene/UI/Shop Menu/shop_screen.tscn	
+@@ -26,4 +26,4 @@ size_flags_vertical = 4
+ layout_mode = 2
+ size_flags_horizontal = 8
+ size_flags_vertical = 0
+-text = "Press ESC to QUIT"
++text = "shop_quit_hint"
+diff --git a/Scene/UI/Shop Menu/upgrade_button.gd b/Scene/UI/Shop Menu/upgrade_button.gd
+index 666c8cc..a36afd5 100644
+--- a/Scene/UI/Shop Menu/upgrade_button.gd	
++++ b/Scene/UI/Shop Menu/upgrade_button.gd	
+@@ -16,5 +16,5 @@ func _process(_delta: float) -> void:
+ 	label_name.text = upgrade_name
+ 	label_name.add_theme_color_override("font_color", upgrade_rarity)
+ 	texture_rect.texture = upgrade_icon
+-	label_price.text = "Costs %d KeoCoins" % upgrade_price if upgrade_price != 0 else "Free !"
++	label_price.text = tr("shop_price") % upgrade_price if upgrade_price != 0 else tr("shop_free")
+ 	label_description.text = upgrade_description

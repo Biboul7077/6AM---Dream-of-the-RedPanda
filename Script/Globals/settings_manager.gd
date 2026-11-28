@@ -1,13 +1,20 @@
 extends Node
-## Gère la sauvegarde / chargement / réinitialisation des touches personnalisées.
-## Autoload : SettingsManager
+## Tout est enregistré dans %APPDATA%\Godot\app_userdata\Dream of a Red Panda v0.4.3\
 
 signal bindings_changed
 
 const SAVE_PATH := "user://settings.cfg"
 const SECTION := "controls"
+const SECTION_AUDIO := "audio"
+const SECTION_GRAPHICS := "graphics"
+const SECTION_GENERAL := "general"
 
-## Actions affichées dans l'onglet Contrôles (Échap reste réservé : pause / sortie).
+const AUDIO_BUSES: Array[String] = ["Master", "SFX", "Music"]
+const LANGUAGES: Array[String] = ["english", "french", "spanish", "german"]
+
+var _save_queued := false
+var _language := "english"
+
 const REBINDABLE_ACTIONS: Array[String] = [
 	"KeyLeft", "KeyUp", "KeyRight", "KeyDown",
 	"keyAttack", "KeyDodge",
@@ -18,11 +25,104 @@ const REBINDABLE_ACTIONS: Array[String] = [
 
 func _ready() -> void:
 	load_bindings()
+	_load_audio()
+	_load_graphics()
+	_load_general()
 
 
-## Remplace l'event `index` de `action` par `new_event`.
-## Si une autre action utilisait déjà cette touche, les deux touches sont échangées.
-## Retourne l'index du nouvel event dans l'action.
+# --- Son -------------------------------------------------------------
+
+func get_volume(bus_name: String) -> float:
+	var id := AudioServer.get_bus_index(bus_name)
+	return AudioServer.get_bus_volume_linear(id) if id != -1 else 1.0
+
+
+func set_volume(bus_name: String, value: float) -> void:
+	var id := AudioServer.get_bus_index(bus_name)
+	if id == -1:
+		return
+	AudioServer.set_bus_volume_linear(id, value)
+	_queue_save()
+
+
+func _load_audio() -> void:
+	var cfg := _load_cfg()
+	for bus_name in AUDIO_BUSES:
+		var id := AudioServer.get_bus_index(bus_name)
+		if id != -1 and cfg.has_section_key(SECTION_AUDIO, bus_name):
+			AudioServer.set_bus_volume_linear(id, clampf(cfg.get_value(SECTION_AUDIO, bus_name), 0.0, 1.0))
+
+
+# --- Graphismes ------------------------------------------------------
+
+func is_fullscreen() -> bool:
+	return DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN
+
+
+func set_fullscreen(enabled: bool) -> void:
+	DisplayServer.window_set_mode(
+		DisplayServer.WINDOW_MODE_FULLSCREEN if enabled else DisplayServer.WINDOW_MODE_WINDOWED
+	)
+	_queue_save()
+
+
+func _load_graphics() -> void:
+	var cfg := _load_cfg()
+	if cfg.has_section_key(SECTION_GRAPHICS, "fullscreen"):
+		set_fullscreen(cfg.get_value(SECTION_GRAPHICS, "fullscreen"))
+
+
+# --- Langue ----------------------------------------------------------
+
+func get_language() -> String:
+	return _language
+
+
+func set_language(locale: String) -> void:
+	_language = locale
+	TranslationServer.set_locale(locale)
+	_queue_save()
+
+
+func _load_general() -> void:
+	var cfg := _load_cfg()
+	var locale: String = cfg.get_value(SECTION_GENERAL, "language", "english")
+	if !(locale in LANGUAGES):
+		locale = "english"
+	_language = locale
+	TranslationServer.set_locale(locale)
+
+
+# --- Sauvegarde ------------------------------------------------------
+
+func _load_cfg() -> ConfigFile:
+	var cfg := ConfigFile.new()
+	cfg.load(SAVE_PATH) # si le fichier n'existe pas encore, cfg reste vide
+	return cfg
+
+
+func _queue_save() -> void:
+	if _save_queued:
+		return
+	_save_queued = true
+	await get_tree().create_timer(0.5, true, false, true).timeout
+	_save_queued = false
+	save_settings()
+
+
+func save_settings() -> void:
+	var cfg := _load_cfg()
+	for bus_name in AUDIO_BUSES:
+		var id := AudioServer.get_bus_index(bus_name)
+		if id != -1:
+			cfg.set_value(SECTION_AUDIO, bus_name, AudioServer.get_bus_volume_linear(id))
+	cfg.set_value(SECTION_GRAPHICS, "fullscreen", is_fullscreen())
+	cfg.set_value(SECTION_GENERAL, "language", get_language())
+	cfg.save(SAVE_PATH)
+
+
+# --- Contrôles -------------------------------------------------------
+
 func assign(action: String, index: int, new_event: InputEvent) -> int:
 	var events := InputMap.action_get_events(action)
 	var old_event: InputEvent = events[index] if index < events.size() else null
@@ -57,7 +157,7 @@ func reset_to_defaults() -> void:
 
 func save_bindings() -> void:
 	var cfg := ConfigFile.new()
-	cfg.load(SAVE_PATH) # conserve les autres sections (son, graphismes...)
+	cfg.load(SAVE_PATH)
 	for action in REBINDABLE_ACTIONS:
 		if !InputMap.has_action(action):
 			continue

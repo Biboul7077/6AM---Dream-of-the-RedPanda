@@ -7,8 +7,8 @@
 script = ExtResource("2_ivv5w")
 variable_name = "damage"
 value = 1.0
-item_name = "Smithing"
-description = "+1 damage point"
+item_name = "upgrade_damage_title"
+description = "upgrade_damage_desc"
 icon = ExtResource("1_ivv5w")
 rarity = 1
 price = 15

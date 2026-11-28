@@ -21,7 +21,7 @@ size_flags_horizontal = 0
 [node name="Label" type="Label" parent="HBoxContainer" unique_id=503786843]
 custom_minimum_size = Vector2(112, 0)
 layout_mode = 2
-text = "Volume SFX"
+text = "settings_volume_sfx"
 
 [node name="HSlider" type="HSlider" parent="HBoxContainer" unique_id=251079220]
 custom_minimum_size = Vector2(100, 0)

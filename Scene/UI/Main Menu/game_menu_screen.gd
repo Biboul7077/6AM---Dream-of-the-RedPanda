@@ -13,11 +13,11 @@ extends CanvasLayer
 func _ready() -> void:
 	TimeManager.pause(&"main_menu")
 	if game_over_screen_background_good_ending.visible:
-		label.text = "You made it back to your body !"
+		label.text = "game_over_good"
 	elif game_over_screen_background_bad_ending.visible:
-		label.text = "Unfortunately, you didn't make it..."
+		label.text = "game_over_bad"
 	else:
-		label.text = "DREAM OF A RED PANDA"
+		label.text = "menu_title"
 	audio_stream_player.play()
 
 func _on_start_game_button_pressed() -> void:

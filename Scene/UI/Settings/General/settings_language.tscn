@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bfooh658vftl6"]
 
-[ext_resource type="Script" uid="uid://da7kk0i2h8dwt" path="res://Scene/UI/Settings/Graphics/language_option_button.gd" id="1_22rn5"]
+[ext_resource type="Script" uid="uid://da7kk0i2h8dwt" path="res://Scene/UI/Settings/General/language_option_button.gd" id="1_22rn5"]
 
 [node name="LanguageFullscreen" type="Control" unique_id=1367441805]
 layout_mode = 3

@@ -7,8 +7,8 @@
 script = ExtResource("2_e83mn")
 variable_name = "killer_queen_damage"
 value = 1.0
-item_name = "Chronon Pressure"
-description = "+1 Time Bomb damage"
+item_name = "upgrade_timebomb_title"
+description = "upgrade_timebomb_desc"
 icon = ExtResource("1_e83mn")
 rarity = 2
 price = 25

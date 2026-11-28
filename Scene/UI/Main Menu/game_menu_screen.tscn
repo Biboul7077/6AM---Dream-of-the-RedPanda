@@ -55,7 +55,7 @@ theme_type_variation = &"MainTitleLabel"
 theme_override_colors/font_color = Color(0.7254902, 0.27058825, 0.11372549, 1)
 theme_override_colors/font_outline_color = Color(0.38039216, 0.15294118, 0.12941177, 1)
 theme_override_constants/outline_size = 9
-text = "DREAM OF A RED PANDA"
+text = "menu_title"
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MainMenuMarginContainer" unique_id=703815750]
 layout_mode = 2
@@ -67,21 +67,20 @@ custom_minimum_size = Vector2(176, 58)
 layout_mode = 2
 theme_type_variation = &"GameMenuButton"
 theme_override_font_sizes/font_size = 18
-text = "START"
+text = "menu_start"
 
 [node name="OptionsGameButton" type="Button" parent="MainMenuMarginContainer/VBoxContainer" unique_id=367417054]
 custom_minimum_size = Vector2(176, 58)
 layout_mode = 2
 theme_type_variation = &"GameMenuButton"
 theme_override_font_sizes/font_size = 18
-text = "OPTIONS"
+text = "menu_options"
 
 [node name="QuitGameButton" type="Button" parent="MainMenuMarginContainer/VBoxContainer" unique_id=704046412]
 custom_minimum_size = Vector2(176, 58)
 layout_mode = 2
 theme_type_variation = &"GameMenuButton"
-text = "QUIT
-"
+text = "menu_quit"
 
 [node name="GameMenuSettings" parent="." unique_id=1660122695 instance=ExtResource("5_qnx1u")]
 visible = false

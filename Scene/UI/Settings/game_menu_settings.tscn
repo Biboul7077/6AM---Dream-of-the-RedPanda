@@ -30,7 +30,7 @@ layout_mode = 2
 [node name="Label" type="Label" parent="MarginContainer/VBoxContainer" unique_id=367485786]
 layout_mode = 2
 size_flags_horizontal = 4
-text = "OPTIONS MENU"
+text = "options_title"
 
 [node name="SettingsTabContainer" parent="MarginContainer/VBoxContainer" unique_id=1086238985 instance=ExtResource("2_lhq4i")]
 layout_mode = 2
@@ -39,4 +39,4 @@ size_flags_vertical = 3
 [node name="ExitButton" type="Button" parent="MarginContainer/VBoxContainer" unique_id=136799611]
 layout_mode = 2
 size_flags_vertical = 8
-text = "Exit"
+text = "options_exit"
