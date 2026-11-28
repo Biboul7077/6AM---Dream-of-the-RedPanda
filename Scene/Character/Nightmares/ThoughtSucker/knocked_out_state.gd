@@ -1,7 +1,7 @@
 extends NodeState
 
 @export var nightmare: Nightmare
-@export var sprite_2d: Sprite2D
+@export var animated_sprite_2d: AnimatedSprite2D
 @export var knocked_out_state_time_interval: float = 0.4
 @export var speed: float = 220.0
 @export var distance: float = 60.0

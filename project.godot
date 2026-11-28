@@ -129,6 +129,11 @@ keyExit={
 ]
 }
 
+[internationalization]
+
+locale/translations=PackedStringArray("res://Assets/Internationalisation/Internationalisation DotRP.english.translation", "res://Assets/Internationalisation/Internationalisation DotRP.french.translation", "res://Assets/Internationalisation/Internationalisation DotRP.german.translation", "res://Assets/Internationalisation/Internationalisation DotRP.spanish.translation")
+locale/include_text_server_data=true
+
 [layer_names]
 
 2d_physics/layer_1="Ground"

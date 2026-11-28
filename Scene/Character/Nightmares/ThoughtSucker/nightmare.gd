@@ -1,22 +1,19 @@
 class_name Nightmare
 extends CharacterBody2D
 
-@export var money_drops = [3,2,0]
 @export var target: Player
+@export var stats: EnemyStats
 
 @onready var hurt_component: HurtComponent = $HurtComponent
 @onready var damage_component: DamageComponent = $DamageComponent
-@onready var sprite_2d: Sprite2D = $Sprite2D
+@onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 @onready var particles_damage: GPUParticles2D = $ParticlesDamage
 @onready var state_machine: NodeStateMachine = $StateMachine
 @onready var frozen_nodes: Array[Node] = [
 	$StateMachine,
-	$ContactHitComponent,
-	$ClawsHitComponent,
+	$ContactHitComponent
 ]
 
-var keocoin_scene = preload("uid://bnq0hq4fcsv3k")
-var chrononshard_scene = preload("uid://b15xvras5iasp")
 var flash_amount: float = 0.0
 
 @warning_ignore("unused_signal")
@@ -34,7 +31,7 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	flash_amount = max(flash_amount - 0.03, 0.0)
-	sprite_2d.material.set_shader_parameter('flash_amount',flash_amount)
+	animated_sprite_2d.material.set_shader_parameter('flash_amount',flash_amount)
 
 
 func set_target(new_target: Player) -> void:
@@ -60,20 +57,8 @@ func on_hurt(hit_damage: int) -> void:
 func on_max_damaged_reached() -> void:
 	set_target(null)
 	nightmare_vanished.emit()
-	call_deferred("add_resources_scene")
+	stats.call_deferred("add_resources_scene",self)
 	queue_free()
-
-
-func add_resources_scene() -> void:
-	for coin_amount in money_drops:
-		for coin in range(coin_amount):
-			var keocoin_instance = keocoin_scene.instantiate() as Node2D
-			keocoin_instance.position = position + Vector2(randi_range(-20,20),randi_range(-20,20))
-			keocoin_instance.coin_type = money_drops.find(coin_amount)
-			get_parent().add_child(keocoin_instance)
-	var chrononshard_instance = chrononshard_scene.instantiate() as Node2D
-	chrononshard_instance.position = position
-	get_parent().add_child(chrononshard_instance)
 
 
 func on_timestop_changed(stopped: bool) -> void:

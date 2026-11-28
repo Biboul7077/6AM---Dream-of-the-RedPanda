@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://bqsv6eqde58qo"
+
+[deps]
+
+files=["res://Assets/Internationalisation DotRP.english.translation", "res://Assets/Internationalisation DotRP.french.translation", "res://Assets/Internationalisation DotRP.spanish.translation", "res://Assets/Internationalisation DotRP.german.translation"]
+
+source_file="res://Assets/Internationalisation DotRP.csv"
+dest_files=["res://Assets/Internationalisation DotRP.english.translation", "res://Assets/Internationalisation DotRP.french.translation", "res://Assets/Internationalisation DotRP.spanish.translation", "res://Assets/Internationalisation DotRP.german.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

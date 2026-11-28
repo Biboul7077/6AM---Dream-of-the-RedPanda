@@ -12,7 +12,6 @@ func add_collectable(collectable_name: String, value = 1) -> void:
 	else:
 		inventory[collectable_name] += value
 	
-	print(inventory)
 	inventory_changed.emit(collectable_name)
 
 func reset_collectable() -> void:

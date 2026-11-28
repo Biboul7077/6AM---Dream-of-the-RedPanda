@@ -11,7 +11,7 @@ func _ready() -> void:
 	VFXManager.timestop_ended.connect(on_timestop_ended)
 
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	material.set_shader_parameter('progress',shockwave_progress)
 
 func on_timestop_started() -> void:

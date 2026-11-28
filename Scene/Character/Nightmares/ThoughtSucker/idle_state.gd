@@ -2,7 +2,7 @@ extends NodeState
 
 @export var aggro_component: AggroComponent
 @export var nightmare: Nightmare
-@export var sprite_2d: Sprite2D
+@export var animated_sprite_2d: AnimatedSprite2D
 
 var player_spotted: bool
 

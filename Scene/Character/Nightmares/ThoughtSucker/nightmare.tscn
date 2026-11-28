@@ -1,0 +1,204 @@
+[gd_scene format=3 uid="uid://usyq26lqno3i"]
+
+[ext_resource type="Script" uid="uid://cm37pj1ukoudr" path="res://Scene/Character/Nightmares/ThoughtSucker/nightmare.gd" id="1_w07a1"]
+[ext_resource type="Resource" uid="uid://cychdsurecxky" path="res://Data/Enemies/thought_sucker.tres" id="2_b27fp"]
+[ext_resource type="Texture2D" uid="uid://54jna8plnucj" path="res://Assets/Images/Particles/red_chronon_particles.png" id="2_j5rxx"]
+[ext_resource type="PackedScene" uid="uid://7wm2gdltwqh1" path="res://Scene/Component/healthbar_component.tscn" id="3_b27fp"]
+[ext_resource type="Texture2D" uid="uid://dalq3xpc4vlr7" path="res://Assets/Images/Characters/WIP-ThoughtSucker.png" id="4_5eati"]
+[ext_resource type="PackedScene" uid="uid://hjjbt8p3x4wr" path="res://Scene/Component/hit_component.tscn" id="5_40mu2"]
+[ext_resource type="PackedScene" uid="uid://do8rifw7unru1" path="res://Scene/Component/hurt_component.tscn" id="6_hvgar"]
+[ext_resource type="PackedScene" uid="uid://b4lh1400aba7p" path="res://Scene/Component/damage_component.tscn" id="7_jt5wq"]
+[ext_resource type="PackedScene" uid="uid://7dpf7cadm6lc" path="res://Scene/Component/aggro_component.tscn" id="8_ln7g2"]
+[ext_resource type="Script" uid="uid://dfb0y0ohmabub" path="res://Script/State Machine/node_state_machine.gd" id="9_r5eox"]
+[ext_resource type="Script" uid="uid://dofv6nvljq2x2" path="res://Scene/Character/Nightmares/ThoughtSucker/idle_state.gd" id="10_710cv"]
+[ext_resource type="Script" uid="uid://bl6o5f1rdigxw" path="res://Scene/Character/Nightmares/ThoughtSucker/chase.gd" id="11_vepg1"]
+[ext_resource type="Script" uid="uid://7fmi0k5rloc6" path="res://Scene/Character/Nightmares/ThoughtSucker/attack_state.gd" id="12_spimq"]
+[ext_resource type="Script" uid="uid://dxxc8rjms7djk" path="res://Scene/Character/Nightmares/ThoughtSucker/knocked_out_state.gd" id="13_14twu"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_fqnds"]
+particle_flag_disable_z = true
+initial_velocity_min = 90.0
+initial_velocity_max = 90.0
+gravity = Vector3(0, 98, 0)
+linear_accel_min = -2.2351742e-06
+linear_accel_max = 55.879997
+
+[sub_resource type="Shader" id="Shader_vpe8f"]
+code = "shader_type canvas_item;
+
+uniform vec4 flash_color : source_color = vec4(1.0,1.0,1.0,1.0);
+uniform float flash_amount : hint_range(0.0, 1.0) = 0.0;
+uniform bool solid_flash = false;
+
+
+void fragment() {
+	vec4 base = texture(TEXTURE, UV);
+	
+	if (solid_flash) {
+		COLOR = vec4(flash_color.rgb, base.a);
+	}
+	else if (flash_amount > 0.0) {
+		COLOR.rgb = mix(base.rgb, flash_color.rgb, flash_amount);
+		COLOR.a = base.a;
+	}
+	else {
+		COLOR = base;
+	}
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vpe8f"]
+resource_local_to_scene = true
+shader = SubResource("Shader_vpe8f")
+shader_parameter/flash_color = Color(1, 0, 0, 1)
+shader_parameter/flash_amount = 0.0
+shader_parameter/solid_flash = false
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0yx36"]
+atlas = ExtResource("4_5eati")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ajrao"]
+atlas = ExtResource("4_5eati")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hsxvy"]
+atlas = ExtResource("4_5eati")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ym2ni"]
+atlas = ExtResource("4_5eati")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pimgv"]
+atlas = ExtResource("4_5eati")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_noq2f"]
+atlas = ExtResource("4_5eati")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_iqhgl"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0yx36")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ajrao")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hsxvy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ym2ni")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pimgv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_noq2f")
+}],
+"loop": 1,
+"name": &"Idle",
+"speed": 8.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_6gkux"]
+radius = 6.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_7ep8m"]
+radius = 14.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1ibbd"]
+radius = 21.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_dp31k"]
+radius = 78.00641
+
+[node name="ThoughtSucker" type="CharacterBody2D" unique_id=1762457167 groups=["enemies"]]
+y_sort_enabled = true
+collision_layer = 4
+script = ExtResource("1_w07a1")
+stats = ExtResource("2_b27fp")
+
+[node name="ParticlesDamage" type="GPUParticles2D" parent="." unique_id=396549655]
+emitting = false
+amount = 6
+texture = ExtResource("2_j5rxx")
+lifetime = 0.33
+one_shot = true
+explosiveness = 0.9
+randomness = 0.2
+process_material = SubResource("ParticleProcessMaterial_fqnds")
+
+[node name="HealthbarComponent" parent="." unique_id=1410572372 node_paths=PackedStringArray("damage_component") instance=ExtResource("3_b27fp")]
+z_index = 999
+offset_left = -15.0
+offset_top = -24.0
+offset_right = 15.0
+offset_bottom = -13.0
+damage_component = NodePath("../DamageComponent")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1018197142]
+material = SubResource("ShaderMaterial_vpe8f")
+sprite_frames = SubResource("SpriteFrames_iqhgl")
+animation = &"Idle"
+autoplay = "Idle"
+frame_progress = 0.21904999
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=585285923]
+shape = SubResource("CircleShape2D_6gkux")
+
+[node name="ContactHitComponent" parent="." unique_id=1131052984 instance=ExtResource("5_40mu2")]
+collision_layer = 16
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ContactHitComponent" unique_id=1990855978]
+shape = SubResource("CircleShape2D_7ep8m")
+debug_color = Color(0.6185649, 0.35602185, 1, 0.41960785)
+
+[node name="HurtComponent" parent="." unique_id=638363476 instance=ExtResource("6_hvgar")]
+collision_layer = 4
+collision_mask = 8
+
+[node name="HurtComponentCollisionShape2D" type="CollisionShape2D" parent="HurtComponent" unique_id=1902749433]
+shape = SubResource("CircleShape2D_1ibbd")
+
+[node name="DamageComponent" parent="." unique_id=557876462 instance=ExtResource("7_jt5wq")]
+max_damage = 5
+
+[node name="AggroComponent" parent="." unique_id=1913548347 instance=ExtResource("8_ln7g2")]
+collision_layer = 4
+collision_mask = 2
+
+[node name="AggroComponentCollisionShape2D" type="CollisionShape2D" parent="AggroComponent" unique_id=1370877000]
+shape = SubResource("CircleShape2D_dp31k")
+debug_color = Color(0, 0.6442519, 0.29058477, 0.41960785)
+
+[node name="StateMachine" type="Node" parent="." unique_id=868106024 node_paths=PackedStringArray("entity", "initial_node_state")]
+script = ExtResource("9_r5eox")
+entity = NodePath("..")
+initial_node_state = NodePath("Idle")
+
+[node name="Idle" type="Node" parent="StateMachine" unique_id=167187729 node_paths=PackedStringArray("aggro_component", "nightmare", "animated_sprite_2d")]
+script = ExtResource("10_710cv")
+aggro_component = NodePath("../../AggroComponent")
+nightmare = NodePath("../..")
+animated_sprite_2d = NodePath("../../AnimatedSprite2D")
+
+[node name="Chase" type="Node" parent="StateMachine" unique_id=1033175129 node_paths=PackedStringArray("nightmare", "animated_sprite_2d", "healthbar_component")]
+script = ExtResource("11_vepg1")
+nightmare = NodePath("../..")
+animated_sprite_2d = NodePath("../../AnimatedSprite2D")
+healthbar_component = NodePath("../../HealthbarComponent")
+
+[node name="Attack" type="Node" parent="StateMachine" unique_id=2113912368 node_paths=PackedStringArray("nightmare", "animated_sprite_2d")]
+script = ExtResource("12_spimq")
+nightmare = NodePath("../..")
+animated_sprite_2d = NodePath("../../AnimatedSprite2D")
+
+[node name="KnockedOut" type="Node" parent="StateMachine" unique_id=591077977 node_paths=PackedStringArray("nightmare", "animated_sprite_2d")]
+script = ExtResource("13_14twu")
+nightmare = NodePath("../..")
+animated_sprite_2d = NodePath("../../AnimatedSprite2D")

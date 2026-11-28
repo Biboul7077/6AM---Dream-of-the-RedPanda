@@ -2,7 +2,8 @@
 
 [ext_resource type="Script" uid="uid://dpeqpkf7yrfua" path="res://Scene/Level/Regular Room/regular_room.gd" id="1_1rdqg"]
 [ext_resource type="TileSet" uid="uid://dcgooj4t2vqb4" path="res://Assets/Tileset/tileset_game.tres" id="1_lsm8f"]
-[ext_resource type="PackedScene" uid="uid://usyq26lqno3i" path="res://Scene/Character/Nightmares/Nightwalker/nightmare.tscn" id="3_3oki7"]
+[ext_resource type="PackedScene" uid="uid://usyq26lqno3i" path="res://Scene/Character/Nightmares/ThoughtSucker/nightmare.tscn" id="3_3oki7"]
+
 
 [node name="RegularRoom" type="Node2D" unique_id=798749873]
 y_sort_enabled = true

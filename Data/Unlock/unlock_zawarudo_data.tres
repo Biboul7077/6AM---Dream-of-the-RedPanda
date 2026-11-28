@@ -7,8 +7,8 @@
 [resource]
 script = ExtResource("1_jlg76")
 skill = ExtResource("2_bh4kw")
-item_name = "Chronon Focus"
-description = "An ancient spell that allows the user to stop the flow of time for a short moment"
+item_name = "chronon_focus_title"
+description = "chronon_focus_desc"
 icon = ExtResource("1_afwiv")
 rarity = 2
 price = 5
