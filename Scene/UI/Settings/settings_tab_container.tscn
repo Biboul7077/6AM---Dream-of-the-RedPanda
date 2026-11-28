@@ -5,9 +5,6 @@
 [ext_resource type="PackedScene" uid="uid://tpsbje3f0o8p" path="res://Scene/UI/Settings/Sounds/settings_music_volume.tscn" id="3_bppnq"]
 [ext_resource type="PackedScene" uid="uid://de2k7h1cqd8lo" path="res://Scene/UI/Settings/Graphics/settings_fullscreen.tscn" id="4_bppnq"]
 [ext_resource type="PackedScene" uid="uid://cyy5smf4mil35" path="res://Scene/UI/Settings/Controls/settings_hotkey_rebind.tscn" id="4_ke20s"]
-[ext_resource type="PackedScene" uid="uid://c1367rkynt06o" path="res://Scene/UI/Settings/Debug/settings_collision.tscn" id="5_4o3fp"]
-[ext_resource type="PackedScene" uid="uid://cx6g2nydbhnon" path="res://Scene/UI/Settings/Debug/settings_starting_money.tscn" id="6_8yc5t"]
-[ext_resource type="PackedScene" uid="uid://bpgx2m0swmfvk" path="res://Scene/UI/Settings/Debug/settings_infinite_time.tscn" id="8_2r08h"]
 
 [node name="SettingsTabContainer" type="Control" unique_id=1086238985]
 layout_mode = 3
@@ -135,33 +132,3 @@ layout_mode = 2
 visible = false
 layout_mode = 2
 metadata/_tab_index = 3
-
-[node name="Debug" type="TabBar" parent="TabContainer" unique_id=661699501]
-visible = false
-layout_mode = 2
-metadata/_tab_index = 4
-
-[node name="MarginContainer" type="MarginContainer" parent="TabContainer/Debug" unique_id=1284443928]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/margin_left = 24
-theme_override_constants/margin_top = 24
-theme_override_constants/margin_right = 24
-theme_override_constants/margin_bottom = 24
-
-[node name="VBoxContainer" type="VBoxContainer" parent="TabContainer/Debug/MarginContainer" unique_id=2055772810]
-layout_mode = 2
-theme_override_constants/separation = 32
-
-[node name="SettingsCollision" parent="TabContainer/Debug/MarginContainer/VBoxContainer" unique_id=1825122843 instance=ExtResource("5_4o3fp")]
-layout_mode = 2
-
-[node name="SettingsStartingMoney" parent="TabContainer/Debug/MarginContainer/VBoxContainer" unique_id=1538070921 instance=ExtResource("6_8yc5t")]
-layout_mode = 2
-
-[node name="SettingsInfiniteTime" parent="TabContainer/Debug/MarginContainer/VBoxContainer" unique_id=460942455 instance=ExtResource("8_2r08h")]
-layout_mode = 2
