@@ -8,4 +8,4 @@ extends Control
 func _ready() -> void:
 	label.text = action_name
 	rebind_button.action = action_id
-	rebind_button._toggled(false)
+	rebind_button.refresh_text()

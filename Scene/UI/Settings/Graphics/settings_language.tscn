@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://bfooh658vftl6"]
+
+[ext_resource type="Script" uid="uid://da7kk0i2h8dwt" path="res://Scene/UI/Settings/Graphics/language_option_button.gd" id="1_22rn5"]
+
+[node name="LanguageFullscreen" type="Control" unique_id=1367441805]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="LanguageHBoxContainer" type="HBoxContainer" parent="." unique_id=1746242154]
+custom_minimum_size = Vector2(212, 0)
+layout_mode = 0
+size_flags_horizontal = 0
+theme_override_constants/separation = 64
+
+[node name="Label" type="Label" parent="LanguageHBoxContainer" unique_id=986981313]
+custom_minimum_size = Vector2(112, 0)
+layout_mode = 2
+text = "language"
+
+[node name="OptionButton" type="OptionButton" parent="LanguageHBoxContainer" unique_id=1724370686]
+layout_mode = 2
+size_flags_horizontal = 8
+selected = 0
+item_count = 4
+popup/item_0/text = "English"
+popup/item_0/id = 0
+popup/item_1/text = "Français"
+popup/item_1/id = 1
+popup/item_2/text = "Español"
+popup/item_2/id = 2
+popup/item_3/text = "Deutsch"
+popup/item_3/id = 3
+script = ExtResource("1_22rn5")
+
+[connection signal="item_selected" from="LanguageHBoxContainer/OptionButton" to="LanguageHBoxContainer/OptionButton" method="_on_item_selected"]

@@ -5,6 +5,8 @@
 [ext_resource type="PackedScene" uid="uid://tpsbje3f0o8p" path="res://Scene/UI/Settings/Sounds/settings_music_volume.tscn" id="3_bppnq"]
 [ext_resource type="PackedScene" uid="uid://de2k7h1cqd8lo" path="res://Scene/UI/Settings/Graphics/settings_fullscreen.tscn" id="4_bppnq"]
 [ext_resource type="PackedScene" uid="uid://cyy5smf4mil35" path="res://Scene/UI/Settings/Controls/settings_hotkey_rebind.tscn" id="4_ke20s"]
+[ext_resource type="PackedScene" uid="uid://bfooh658vftl6" path="res://Scene/UI/Settings/Graphics/settings_language.tscn" id="7_28t6n"]
+[ext_resource type="Script" uid="uid://d2w4acl7ycd4f" path="res://Scene/UI/Settings/Controls/reset_controls_button.gd" id="9_reset"]
 
 [node name="SettingsTabContainer" type="Control" unique_id=1086238985]
 layout_mode = 3
@@ -102,7 +104,39 @@ action_id = "KeyDown"
 [node name="SettingsHotkeyRebindAttack" parent="TabContainer/Controls/MarginContainer/VBoxContainer" unique_id=654440742 instance=ExtResource("4_ke20s")]
 layout_mode = 2
 action_name = "Attack"
-action_id = "KeyAttack"
+action_id = "keyAttack"
+
+[node name="SettingsHotkeyRebindDodge" parent="TabContainer/Controls/MarginContainer/VBoxContainer" unique_id=910000001 instance=ExtResource("4_ke20s")]
+layout_mode = 2
+action_name = "Dodge"
+action_id = "KeyDodge"
+
+[node name="SettingsHotkeyRebindSpell1" parent="TabContainer/Controls/MarginContainer/VBoxContainer" unique_id=910000002 instance=ExtResource("4_ke20s")]
+layout_mode = 2
+action_name = "Spell 1"
+action_id = "keySpell1"
+
+[node name="SettingsHotkeyRebindSpell2" parent="TabContainer/Controls/MarginContainer/VBoxContainer" unique_id=910000003 instance=ExtResource("4_ke20s")]
+layout_mode = 2
+action_name = "Spell 2"
+action_id = "keySpell2"
+
+[node name="SettingsHotkeyRebindSpell3" parent="TabContainer/Controls/MarginContainer/VBoxContainer" unique_id=910000004 instance=ExtResource("4_ke20s")]
+layout_mode = 2
+action_name = "Spell 3"
+action_id = "keySpell3"
+
+[node name="SettingsHotkeyRebindInteract" parent="TabContainer/Controls/MarginContainer/VBoxContainer" unique_id=910000005 instance=ExtResource("4_ke20s")]
+layout_mode = 2
+action_name = "Interact"
+action_id = "keyInteract"
+
+[node name="ResetControlsButton" type="Button" parent="TabContainer/Controls/MarginContainer/VBoxContainer" unique_id=910000006]
+layout_mode = 2
+size_flags_horizontal = 0
+focus_mode = 0
+text = "Reset to defaults"
+script = ExtResource("9_reset")
 
 [node name="Graphics" type="TabBar" parent="TabContainer" unique_id=1582451826]
 visible = false
@@ -126,6 +160,9 @@ layout_mode = 2
 theme_override_constants/separation = 32
 
 [node name="SettingsFullscreen" parent="TabContainer/Graphics/MarginContainer/VBoxContainer" unique_id=1367441805 instance=ExtResource("4_bppnq")]
+layout_mode = 2
+
+[node name="LanguageFullscreen" parent="TabContainer/Graphics/MarginContainer/VBoxContainer" unique_id=1229277084 instance=ExtResource("7_28t6n")]
 layout_mode = 2
 
 [node name="Accesssibility" type="TabBar" parent="TabContainer" unique_id=550106985]

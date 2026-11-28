@@ -37,6 +37,7 @@ func start_game() -> void:
 	SceneManager.load_main_scene_container()
 	SceneManager.load_level("Level1")
 	InventoryManager.add_collectable("KeoCoin", GameManager.player_start_money)
+	TranslationServer.set_locale("english")
 	game_started.emit()
 
 func quit_game() -> void:
