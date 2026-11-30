@@ -10,19 +10,6 @@
 [ext_resource type="AudioStream" uid="uid://dyq1pfpdkbphd" path="res://Assets/Sounds/Music/AmbientMusicFight.mp3" id="6_1d8q1"]
 [ext_resource type="PackedScene" uid="uid://b0ouvipryd536" path="res://Scene/UI/Pause Menu/pause_menu_screen.tscn" id="7_i64o6"]
 
-[sub_resource type="GDScript" id="GDScript_k2rys"]
-script/source = "extends Node
-
-@onready var level_root: Node2D = $GameRoot/LevelRoot
-
-func _ready() -> void:
-	SceneManager.register_main_scene(self, level_root)
-
-
-func _exit_tree() -> void:
-	SceneManager.unregister_main_scene(self)
-"
-
 [sub_resource type="GDScript" id="GDScript_i64o6"]
 script/source = "extends Camera2D
 
@@ -89,7 +76,6 @@ func _process(_delta: float) -> void:
 "
 
 [node name="MainScene" type="Node" unique_id=1765893617]
-script = SubResource("GDScript_k2rys")
 
 [node name="GameRoot" type="Node2D" parent="." unique_id=1115628024]
 y_sort_enabled = true

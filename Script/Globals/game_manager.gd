@@ -34,8 +34,8 @@ func _ready() -> void:
 
 func start_game() -> void:
 	initialize_statistics()
-	SceneManager.load_main_scene_container()
-	SceneManager.load_level("Level1")
+	var level_to_load: String = str("res://Scene/main_scene.tscn")
+	SceneManager.load_scene(level_to_load)
 	InventoryManager.add_collectable("KeoCoin", GameManager.player_start_money)
 	game_started.emit()
 
