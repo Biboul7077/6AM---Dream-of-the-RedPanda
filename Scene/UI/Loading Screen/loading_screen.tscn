@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://bwqj2mgnk0c1o"]
+
+[ext_resource type="Script" uid="uid://dwxf15qnvsuyq" path="res://Scene/UI/Loading Screen/loading_screen.gd" id="1_6miq8"]
+[ext_resource type="Texture2D" uid="uid://cwnhqo716verf" path="res://Assets/Images/Titlescreens/LoadingScreen.png" id="2_ag7wy"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_td1c4"]
+atlas = ExtResource("2_ag7wy")
+region = Rect2(0, 0, 320, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ov2h0"]
+atlas = ExtResource("2_ag7wy")
+region = Rect2(320, 0, 320, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jouyp"]
+atlas = ExtResource("2_ag7wy")
+region = Rect2(640, 0, 320, 180)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hg16k"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_td1c4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ov2h0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jouyp")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 1.0
+}]
+
+[node name="LoadingScreen" type="CanvasLayer" unique_id=947596091]
+process_mode = 3
+script = ExtResource("1_6miq8")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2060828125]
+position = Vector2(639, 361)
+scale = Vector2(4.0333333, 4.0333333)
+sprite_frames = SubResource("SpriteFrames_hg16k")
+autoplay = "default"
+frame = 2
+frame_progress = 1.0
+
+[connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]

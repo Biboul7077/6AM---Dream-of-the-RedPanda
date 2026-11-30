@@ -42,14 +42,14 @@ func start_game() -> void:
 func quit_game() -> void:
 	get_tree().quit()
 
-func show_game_menu_screen(victory: bool = false) -> void:
+func show_game_menu_screen(victory: DataTypes.Victory = DataTypes.Victory.GOOD) -> void:
 	TimeManager.reset()
 	var game_menu_screen_instance = game_menu_screen.instantiate()
 	var good_ending_screen = game_menu_screen_instance.find_child("GameOverScreenBackgroundGoodEnding")
 	var bad_ending_screen = game_menu_screen_instance.find_child("GameOverScreenBackgroundBadEnding")
-	if victory:
+	if victory == DataTypes.Victory.GOOD:
 		good_ending_screen.visible = true
-	else:
+	elif victory == DataTypes.Victory.BAD:
 		bad_ending_screen.visible = true
 	SceneManager.free_main_scene_container()
 	get_tree().root.add_child(game_menu_screen_instance)

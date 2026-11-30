@@ -30,3 +30,9 @@ enum Dir {
 	EAST = 2,
 	SOUTH = 4,
 	WEST = 8 }
+
+enum Victory {
+	GOOD = 0,
+	BAD = 1,
+	GAVEUP = -1
+}

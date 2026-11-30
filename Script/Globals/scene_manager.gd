@@ -9,6 +9,10 @@ var level_scenes:Dictionary = {
 var main_scene: Node = null
 var level_root: Node = null
 
+signal loading_progress(progress_amount: float)
+signal scene_loaded
+
+const LOADING_SCREEN: PackedScene = preload("uid://bwqj2mgnk0c1o")
 
 func load_main_scene_container() -> void:
 	if main_scene != null:

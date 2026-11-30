@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://b0ouvipryd536"]
+
+[ext_resource type="Script" uid="uid://b1yi46dvdohp" path="res://Scene/UI/Pause Menu/pause_menu_screen.gd" id="1_uwata"]
+[ext_resource type="PackedScene" uid="uid://dxj650f7sfyjr" path="res://Scene/UI/Settings/game_menu_settings.tscn" id="2_hu8gk"]
+
+[node name="PauseMenuScreen" type="CanvasLayer" unique_id=823600206]
+process_mode = 3
+script = ExtResource("1_uwata")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=6019400]
+offset_left = -21.0
+offset_top = -18.0
+offset_right = 1301.0
+offset_bottom = 738.0
+color = Color(0, 0, 0, 0.60784316)
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1768119623]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="Label" type="Label" parent="MarginContainer" unique_id=1197397164]
+layout_mode = 2
+size_flags_vertical = 0
+text = "Game Paused"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=560255482]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="ResumeButton" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1834875085]
+layout_mode = 2
+text = "RESUME"
+
+[node name="OptionButton" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1355188971]
+layout_mode = 2
+text = "SETTINGS
+"
+
+[node name="MainMenuButton" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1460393846]
+layout_mode = 2
+text = "MAIN MENU"
+
+[node name="GameMenuSettings" parent="." unique_id=1660122695 instance=ExtResource("2_hu8gk")]
+visible = false
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 1264.0
+offset_bottom = 704.0
+grow_horizontal = 1
+grow_vertical = 1
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/ResumeButton" to="." method="_on_resume_button_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/OptionButton" to="." method="_on_option_button_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/MainMenuButton" to="." method="_on_main_menu_button_pressed"]
+[connection signal="exit_options_menu" from="GameMenuSettings" to="." method="_on_game_menu_settings_exit_options_menu"]

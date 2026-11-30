@@ -47,7 +47,8 @@ func set_target(new_target: Player) -> void:
 
 func on_hurt(hit_damage: int) -> void:
 	state_machine.current_node_state.transition.emit("KnockedOut")
-	particles_damage.rotation = target.get_angle_to(global_position)
+	if target:
+		particles_damage.rotation = target.get_angle_to(global_position)
 	particles_damage.emitting = true
 	flash_amount = 1.0
 	damage_component.apply_damage(hit_damage)

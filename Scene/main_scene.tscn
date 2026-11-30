@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://w5pfg3blh370" path="res://Scene/UI/Shop Menu/shop_screen.tscn" id="5_k2rys"]
 [ext_resource type="AudioStream" uid="uid://dljdjee8mgixr" path="res://Assets/Sounds/Music/AmbientMusicCalm.mp3" id="5_lee88"]
 [ext_resource type="AudioStream" uid="uid://dyq1pfpdkbphd" path="res://Assets/Sounds/Music/AmbientMusicFight.mp3" id="6_1d8q1"]
+[ext_resource type="PackedScene" uid="uid://b0ouvipryd536" path="res://Scene/UI/Pause Menu/pause_menu_screen.tscn" id="7_i64o6"]
 
 [sub_resource type="GDScript" id="GDScript_k2rys"]
 script/source = "extends Node
@@ -118,6 +119,9 @@ texture = ExtResource("3_4kvl3")
 [node name="GameScreen" parent="GameRoot" unique_id=1400287572 instance=ExtResource("2_31fxm")]
 
 [node name="ShopScreen" parent="GameRoot" unique_id=540270839 instance=ExtResource("5_k2rys")]
+visible = false
+
+[node name="PauseMenuScreen" parent="GameRoot" unique_id=823600206 instance=ExtResource("7_i64o6")]
 visible = false
 
 [node name="Music" type="AudioStreamPlayer" parent="GameRoot" unique_id=1140516468]
