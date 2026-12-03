@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://biqxftje40ni7"]
+
+[ext_resource type="Texture2D" uid="uid://cby33mhjv20br" path="res://Assets/Images/sBulletParasomnia.png" id="1_koun3"]
+[ext_resource type="PackedScene" uid="uid://hjjbt8p3x4wr" path="res://Scene/Component/hit_component.tscn" id="2_koun3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_owlbm"]
+size = Vector2(7, 7)
+
+[node name="BulletParasomnia" type="CharacterBody2D" unique_id=486995679]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=47108295]
+texture = ExtResource("1_koun3")
+
+[node name="HitComponent" parent="." unique_id=1131052984 instance=ExtResource("2_koun3")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitComponent" unique_id=1476795630]
+position = Vector2(2, 0)
+shape = SubResource("RectangleShape2D_owlbm")

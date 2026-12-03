@@ -23,13 +23,20 @@ var level_dimension: Vector2i = room_dimension * dimensions
 
 
 func _ready() -> void:
+	add_to_group("level_generator")
+	# Scène lancée seule depuis l'éditeur : on génère sans écran de chargement
+	if not SceneManager.is_loading:
+		generate()
+
+
+func generate(on_progress: Callable = Callable()) -> void:
 	initialize_level()
 	place_starting_room()
 	generate_path(start,critical_path_length, "C")
 	generate_branches()
 	var start_world_position: Vector2 = Vector2(start) * Vector2(room_dimension) + Vector2(room_dimension) / 2.0
 	GameManager.initialize_player_position(start_world_position)
-	generate_rooms()
+	await generate_rooms(on_progress)
 
 
 func initialize_level() -> void:
@@ -134,8 +141,10 @@ func set_connection(a: Vector2i, b: Vector2i, add: bool) -> void:
 		connections[b.x][b.y] &= ~dir_b
 
 
-func generate_rooms() -> void:
+func generate_rooms(on_progress: Callable = Callable()) -> void:
 	var current_position: Vector2
+	var total: int = dimensions.x * dimensions.y
+	var done: int = 0
  
 	for y in dimensions.y:
 		for x in dimensions.x:
@@ -158,3 +167,9 @@ func generate_rooms() -> void:
 				add_child(room_id)
 				if room_id.has_method("configure"):
 					room_id.configure(mask)
+			
+			done += 1
+			if on_progress.is_valid():
+				on_progress.call(float(done) / total)
+				# Laisse une image à l'écran de chargement pour s'animer
+				await get_tree().process_frame

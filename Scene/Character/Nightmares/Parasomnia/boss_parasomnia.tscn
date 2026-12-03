@@ -1,10 +1,13 @@
 [gd_scene format=3 uid="uid://bh2l8m0dhhaek"]
 
 [ext_resource type="Texture2D" uid="uid://b1keixy4kuflq" path="res://Assets/Images/Characters/sAnimals.png" id="1_2w2ng"]
+[ext_resource type="Script" uid="uid://vihtqlklah16" path="res://Scene/Character/Nightmares/Parasomnia/boss_parasomnia.gd" id="1_vfk4v"]
 [ext_resource type="Script" uid="uid://dfb0y0ohmabub" path="res://Script/State Machine/node_state_machine.gd" id="1_wtxij"]
-[ext_resource type="Script" uid="uid://bgogqxyqyb1ug" path="res://Scene/Component/aggro_component.gd" id="2_7cnax"]
+[ext_resource type="Resource" uid="uid://cmvdqrb585c23" path="res://Data/Enemies/parasomnia.tres" id="2_3gn8n"]
 [ext_resource type="Script" uid="uid://cpjmymlq8w4ej" path="res://Scene/Character/Nightmares/Parasomnia/idle_state.gd" id="3_el6d8"]
+[ext_resource type="PackedScene" uid="uid://7dpf7cadm6lc" path="res://Scene/Component/aggro_component.tscn" id="3_vfk4v"]
 [ext_resource type="Script" uid="uid://1mga45b4tbtv" path="res://Scene/Character/Nightmares/Parasomnia/chase_state.gd" id="4_ciwkt"]
+[ext_resource type="Script" uid="uid://bhpvogxededd7" path="res://Scene/Character/Nightmares/Parasomnia/sleep_state.gd" id="4_qr44m"]
 [ext_resource type="Script" uid="uid://b1tioi3a6xlnp" path="res://Scene/Character/Nightmares/Parasomnia/roar_attack_state.gd" id="5_ciwkt"]
 [ext_resource type="Script" uid="uid://5ja7i72f1hnm" path="res://Scene/Character/Nightmares/Parasomnia/long_range_scream_attack_state.gd" id="6_djpxg"]
 [ext_resource type="Script" uid="uid://c77n4bwbrsiq2" path="res://Scene/Character/Nightmares/Parasomnia/short_range_scream_attack_state.gd" id="7_7cnax"]
@@ -14,8 +17,8 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_djpxg"]
 radius = 10.198039
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_iqhgl"]
-size = Vector2(324, 318)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vfk4v"]
+size = Vector2(320, 320)
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_qr44m"]
 particle_flag_disable_z = true
@@ -24,7 +27,9 @@ emission_shape = 1
 emission_sphere_radius = 16.0
 gravity = Vector3(0, -78, 0)
 
-[node name="ParasomniaBoss" type="CharacterBody2D" unique_id=1484573061]
+[node name="ParasomniaBoss" type="CharacterBody2D" unique_id=1484573061 groups=["enemies"]]
+script = ExtResource("1_vfk4v")
+stats = ExtResource("2_3gn8n")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1551013534]
 texture = ExtResource("1_2w2ng")
@@ -32,19 +37,28 @@ texture = ExtResource("1_2w2ng")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1485453643]
 shape = SubResource("CircleShape2D_djpxg")
 
-[node name="AggroComponent" type="Area2D" parent="." unique_id=1058459565]
-script = ExtResource("2_7cnax")
-metadata/_custom_type_script = "uid://bgogqxyqyb1ug"
+[node name="AggroComponent" parent="." unique_id=1913548347 instance=ExtResource("3_vfk4v")]
+collision_layer = 4
+collision_mask = 2
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="AggroComponent" unique_id=1294321844]
-position = Vector2(0, 149)
-shape = SubResource("RectangleShape2D_iqhgl")
+[node name="AggroComponentCollisionShape2D" type="CollisionShape2D" parent="AggroComponent" unique_id=1951390753]
+position = Vector2(0, 160)
+shape = SubResource("RectangleShape2D_vfk4v")
+debug_color = Color(0, 0.6442519, 0.29058477, 0.41960785)
 
 [node name="NodeStateMachine" type="Node" parent="." unique_id=1055044826 node_paths=PackedStringArray("entity", "initial_node_state")]
 script = ExtResource("1_wtxij")
 entity = NodePath("..")
-initial_node_state = NodePath("Idle")
+is_immune_to_timestop = true
+initial_node_state = NodePath("Sleep")
 metadata/_custom_type_script = "uid://dfb0y0ohmabub"
+
+[node name="Sleep" type="Node" parent="NodeStateMachine" unique_id=349187746 node_paths=PackedStringArray("boss", "aggro_component", "particles_sleep")]
+script = ExtResource("4_qr44m")
+boss = NodePath("../..")
+aggro_component = NodePath("../../AggroComponent")
+particles_sleep = NodePath("../../ParticlesSleep")
+metadata/_custom_type_script = "uid://crg0mqiqvliln"
 
 [node name="Idle" type="Node" parent="NodeStateMachine" unique_id=182680408]
 script = ExtResource("3_el6d8")
@@ -54,8 +68,10 @@ metadata/_custom_type_script = "uid://crg0mqiqvliln"
 script = ExtResource("4_ciwkt")
 metadata/_custom_type_script = "uid://crg0mqiqvliln"
 
-[node name="RoarAttack" type="Node" parent="NodeStateMachine" unique_id=717366205]
+[node name="RoarAttack" type="Node" parent="NodeStateMachine" unique_id=717366205 node_paths=PackedStringArray("boss", "sprite_2d")]
 script = ExtResource("5_ciwkt")
+boss = NodePath("../..")
+sprite_2d = NodePath("../../Sprite2D")
 metadata/_custom_type_script = "uid://crg0mqiqvliln"
 
 [node name="LongRangeScreamAttack" type="Node" parent="NodeStateMachine" unique_id=894014479]

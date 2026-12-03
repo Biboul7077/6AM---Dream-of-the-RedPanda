@@ -51,7 +51,7 @@ func show_game_menu_screen(victory: DataTypes.Victory = DataTypes.Victory.GOOD) 
 		good_ending_screen.visible = true
 	elif victory == DataTypes.Victory.BAD:
 		bad_ending_screen.visible = true
-	SceneManager.free_main_scene_container()
+	SceneManager.free_current_scene()
 	get_tree().root.add_child(game_menu_screen_instance)
 
 
@@ -59,6 +59,9 @@ func initialize_player_position(pos: Vector2i):
 	var player = get_tree().get_first_node_in_group("player")
 	if player:
 		player.global_position = pos
+		var camera := get_viewport().get_camera_2d()
+		if camera:
+			camera.reset_smoothing()
 
 
 func find_nearest_enemy(origin: Node2D) -> Node2D:

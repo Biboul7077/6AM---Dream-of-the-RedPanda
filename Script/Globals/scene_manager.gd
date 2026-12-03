@@ -1,47 +1,60 @@
 extends Node
 
-signal loading_progress(progress_amount: float)
-signal scene_loaded
-
 const LOADING_SCREEN: PackedScene = preload("uid://bwqj2mgnk0c1o")
+## Part de la barre réservée au chargement des fichiers, le reste va à la génération.
+const RESOURCE_SHARE: float = 0.3
 
-var scene_being_loaded: String
-var progress: Array[float] = []
+var is_loading: bool = false
+
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	set_process(false)
 
-func load_scene(scene_to_load) -> void:
+
+func load_scene(scene_path: String) -> void:
+	if is_loading:
+		return
+	is_loading = true
 	get_tree().paused = true
-	var new_loading_screen = LOADING_SCREEN.instantiate()
-	loading_progress.connect(new_loading_screen.update_load_progress)
-	scene_loaded.connect(new_loading_screen.loading_complete)
-	get_tree().get_root().add_child(new_loading_screen)
-	
-	scene_being_loaded = scene_to_load
-	ResourceLoader.load_threaded_request(scene_to_load, "", true)
-	set_process(true)
 
-func _process(delta: float) -> void:
-	var loading_state = ResourceLoader.load_threaded_get_status(scene_being_loaded, progress)
-	
-	match loading_state:
-		ResourceLoader.THREAD_LOAD_INVALID_RESOURCE, ResourceLoader.THREAD_LOAD_FAILED:
-			printerr("LoadingScreen.gd has failed to load")
-			
-			var fail_reason: String = "THREAD_LOAD_INVALID_RESOURCE"
-			if loading_state == ResourceLoader.THREAD_LOAD_FAILED:
-				fail_reason = "THREAD_LOAD_FAILED"
-			printerr("loading_state: ", fail_reason)
-			
-			set_process(false)
-		
-		ResourceLoader.THREAD_LOAD_IN_PROGRESS:
-			emit_signal("loading_progress", progress[0])
-		
-		ResourceLoader.THREAD_LOAD_LOADED:
-			emit_signal("scene_loaded")
-			get_tree().change_scene_to_packed(ResourceLoader.load_threaded_get(scene_being_loaded))
-			get_tree().paused = false
-			set_process(false)
+	var screen = LOADING_SCREEN.instantiate()
+	get_tree().root.add_child(screen)
+	await get_tree().process_frame
+
+	# Étape 1 : chargement des ressources en arrière-plan
+	ResourceLoader.load_threaded_request(scene_path, "", true)
+	var progress: Array = []
+	var status := ResourceLoader.load_threaded_get_status(scene_path, progress)
+	while status == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+		screen.set_progress(progress[0] * RESOURCE_SHARE)
+		await get_tree().process_frame
+		status = ResourceLoader.load_threaded_get_status(scene_path, progress)
+
+	if status != ResourceLoader.THREAD_LOAD_LOADED:
+		printerr("SceneManager : échec du chargement de ", scene_path)
+		screen.queue_free()
+		get_tree().paused = false
+		is_loading = false
+		return
+
+	screen.set_progress(RESOURCE_SHARE)
+	get_tree().change_scene_to_packed(ResourceLoader.load_threaded_get(scene_path))
+	await get_tree().scene_changed
+
+	# Étape 2 : génération du niveau (si la scène en contient un)
+	var level := get_tree().get_first_node_in_group("level_generator") as LevelGenerator
+	if level:
+		await level.generate(func(ratio: float) -> void:
+			screen.set_progress(lerpf(RESOURCE_SHARE, 1.0, ratio)))
+
+	# Étape 3 : on attend que l'horloge ait atteint minuit
+	screen.set_progress(1.0)
+	await screen.finished
+
+	get_tree().paused = false
+	is_loading = false
+
+
+func free_current_scene() -> void:
+	if get_tree().current_scene:
+		get_tree().current_scene.queue_free()

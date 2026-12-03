@@ -2,6 +2,7 @@ class_name NodeStateMachine
 extends Node
 
 @export var entity: Node
+@export var is_immune_to_timestop: bool = false
 @export var initial_node_state : NodeState
 
 var node_states : Dictionary = {}
@@ -50,4 +51,5 @@ func transition_to(node_state_name : String) -> void:
 
 
 func on_timestop_change(stopped: bool) -> void:
-	process_mode = PROCESS_MODE_DISABLED if stopped else PROCESS_MODE_INHERIT
+	print("is it stopped ?")
+	process_mode = PROCESS_MODE_DISABLED if (stopped && !is_immune_to_timestop) else PROCESS_MODE_ALWAYS

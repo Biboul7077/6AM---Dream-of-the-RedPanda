@@ -6,10 +6,12 @@ extends CanvasLayer
 
 func _ready() -> void:
 	visible = false
-	get_tree().paused = false
 
 func _input(event: InputEvent):
-	if Input.is_action_just_pressed("keyExit"):
+	if SceneManager.is_loading:
+		return
+	
+	if Input.is_action_just_pressed("keyExit") && TimeManager.is_stopped_except(&"shop"):
 		if get_tree().paused:
 			visible = false
 			get_tree().paused = false
